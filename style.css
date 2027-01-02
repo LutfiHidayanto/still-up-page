@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light;
+  --paper: #f6f3ec; --card: #fcfbf7; --ink: #15130f; --quiet: #625e55; --rule: #ddd8cc;
+  --ok: #0a8f0a; --issues: #c98500; --down: #c93232; --none: #d9d4c8; --line: #2a78d6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0f1218; --card: #171b23; --ink: #eceae3; --quiet: #a19d93; --rule: #2b303b;
+    --ok: #1fb01f; --issues: #fab219; --down: #ef6060; --none: #2e333e; --line: #3987e5;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1218; --card: #171b23; --ink: #eceae3; --quiet: #a19d93; --rule: #2b303b;
+  --ok: #1fb01f; --issues: #fab219; --down: #ef6060; --none: #2e333e; --line: #3987e5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow-wrap: anywhere; }
+header.top, main, footer { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+header.top { display: flex; justify-content: space-between; align-items: center; padding-top: 1.1rem; padding-bottom: 1.1rem; border-bottom: 3px double var(--rule); }
+header.top a { font: 700 1.25rem "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; text-decoration: none; }
+header em { color: var(--down); font-style: italic; }
+button { font: inherit; font-size: .85rem; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 99px; padding: .3rem .9rem; cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, .answer { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.15; }
+h2 { font-size: 1.45rem; margin: 0 0 .6rem; }
+h3 { display: flex; justify-content: space-between; font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; color: var(--quiet); margin: 1.1rem 0 .3rem; }
+h3 span { color: var(--ink); letter-spacing: 0; }
+section { margin: 2.5rem 0; }
+.quiet, small, footer { color: var(--quiet); }
+small { display: block; font-size: .8rem; }
+
+.hero { margin-top: 2.5rem; }
+.hero h1 { font-size: 1.2rem; font-weight: 400; font-style: italic; margin: 0; color: var(--quiet); }
+.answer { font-size: clamp(4.5rem, 20vw, 11rem); margin: 0 0 .28em; letter-spacing: -.04em; line-height: 1; }
+.answer + p { position: relative; margin-top: 0; }
+.hero.ok .answer { color: var(--ok); } .hero.issues .answer { color: var(--issues); } .hero.down .answer { color: var(--down); }
+
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
+article { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1.25rem; min-width: 0; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.url { font: .8rem ui-monospace, "Cascadia Code", Menlo, monospace; color: var(--quiet); }
+.more { display: inline-block; margin-top: .9rem; font-size: .9rem; }
+
+.pill { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; white-space: nowrap; }
+.pill i { width: .65rem; height: .65rem; border-radius: 50%; background: var(--none); }
+.pill.ok i { background: var(--ok); }
+.pill.issues i { background: var(--issues); border-radius: 2px; transform: rotate(45deg); }
+.pill.down i { background: var(--down); border-radius: 0; }
+
+/* Height differs as well as colour: a full tick is a good day. */
+.strip { display: flex; align-items: flex-end; gap: 1px; height: 34px; margin-top: 1rem; }
+.strip i { flex: 1; height: 100%; border-radius: 2px 2px 0 0; background: var(--ok); }
+.strip i.issues { background: var(--issues); height: 66%; }
+.strip i.down { background: var(--down); height: 38%; }
+.strip i.none { background: var(--none); height: 12%; }
+.axis { display: flex; justify-content: space-between; gap: .5rem; font-size: .72rem; color: var(--quiet); margin-top: .25rem; }
+
+.key { display: flex; flex-wrap: wrap; gap: .9rem; font-size: .72rem; color: var(--quiet); margin-top: .35rem; }
+.key span::before { content: ""; display: inline-block; width: 5px; height: 12px; margin-right: .35rem; background: var(--ok); }
+.key .issues::before { background: var(--issues); height: 8px; }
+.key .down::before { background: var(--down); height: 5px; }
+.key .none::before { background: var(--none); height: 2px; }
+.plot { position: relative; height: 56px; }
+.plot.big { height: 180px; }
+.plot svg { width: 100%; height: 100%; display: block; }
+.plot path { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.plot .grid line { stroke: var(--rule); vector-effect: non-scaling-stroke; }
+.plot .hits rect { fill: transparent; }
+.plot b { position: absolute; width: 9px; height: 9px; margin: -4.5px; border-radius: 50%; background: var(--line); box-shadow: 0 0 0 2px var(--card); pointer-events: none; }
+
+figure { margin: 1rem 0 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+figcaption { font-size: .75rem; color: var(--quiet); margin-top: .3rem; }
+
+.log { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
+.log li { display: grid; grid-template-columns: 9.5rem 1fr; gap: .75rem; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.log time { font: .8rem ui-monospace, Menlo, monospace; color: var(--quiet); }
+.log li.open small { color: var(--down); font-weight: 600; }
+
+.title h1 { font-size: clamp(2.2rem, 8vw, 3.5rem); margin: 0 0 .25rem; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .35rem .5rem .35rem 0; border-bottom: 1px solid var(--rule); }
+footer { font-size: .8rem; padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid var(--rule); }
+#tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--paper); font-size: .78rem; padding: .3rem .55rem; border-radius: 4px; }
+@media (max-width: 34rem) { .log li { grid-template-columns: 1fr; gap: .15rem; } .strip { gap: 0; } .strip i { border-right: .5px solid var(--card); border-radius: 0; } }
